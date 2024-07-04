@@ -73,6 +73,36 @@
    - 代理服务器地址：`socks5://127.0.0.1:7890`
    - 策略：`all`，所有请求都使用代理，除非服务内配置了 `false`。
 
+3. **服务内字段填写**
+
+   以下全局是使用的`default`策略，每个service默认是不启用代理，我们可以通过`        "use_proxy":true`来为其中的一个服务配置启用代理服务。
+
+   ```json
+   {
+     "log_level": "dev",
+     "load_balancing": "random",
+     "proxy":{
+       "type":"http",
+       "http_proxy": "http://127.0.0.1:7890",
+       "strategy": "default"
+     },
+     "services": {
+       "gemini": [
+         {
+           "models": ["gemini-1.0-pro", "gemini-1.0-pro-latest", "gemini-pro", "gemini-1.5-pro", "gemini-1.5-pro-latest", "gemini-1.5-flash", "gemini-1.5-flash-latest"],
+           "enabled": true,
+           "credentials": {
+             "api_key": "xxx"
+           },
+           "use_proxy":true
+         }
+       ]
+     }
+   }
+   ```
+
+   
+
 ## 策略说明
 
 - **force_all**：无条件使用代理。适用于所有请求都必须通过代理的情况。
